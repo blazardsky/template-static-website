@@ -1,0 +1,11 @@
+---
+import Layout from "@layouts/Page.astro";
+import { useTranslations } from "@i18n/utils";
+
+const t = useTranslations(Astro.currentLocale ?? "en");
+---
+
+<Layout>
+  <h1>🧑‍🚀 {t("home.title")}</h1>
+  <p set:html={t("home.welcome")} />
+</Layout>

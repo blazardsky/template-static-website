@@ -1,0 +1,12 @@
+---
+import Layout from "./_layout.astro";
+import Footer from "@components/Footer.astro";
+
+const { title, description, tag } = Astro.props;
+---
+
+<Layout tag={tag}>
+  <meta name="robots" content="noindex, follow" slot="inside-head" />
+  <slot />
+  <Footer />
+</Layout>
