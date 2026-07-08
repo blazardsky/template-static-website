@@ -31,8 +31,8 @@ export default defineConfig({
   fonts: [
       {
           provider: fontProviders.local(),
-          name: 'Atkinson',
-          cssVariable: '--font-atkinson',
+          name: 'General Sans',
+          cssVariable: '--font',
           fallbacks: ['sans-serif'],
           options: {
               variants: [

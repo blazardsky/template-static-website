@@ -1,11 +1,12 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { SITE_TITLE } from '../consts';
-import { useTranslations } from '../i18n/utils';
-import HeaderLink from './HeaderLink.astro';
-import LanguagePicker from './LanguagePicker.astro';
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { SITE_TITLE } from "../consts";
+import { useTranslations } from "@i18n/utils";
+import HeaderLink from "./HeaderLink.astro";
+import LanguagePicker from "./LanguagePicker.astro";
+import { defaultLocale } from "@i18n/config";
 
-const locale = Astro.currentLocale ?? 'en';
+const locale = Astro.currentLocale ?? defaultLocale;
 const t = useTranslations(locale);
 ---
 
@@ -13,9 +14,15 @@ const t = useTranslations(locale);
   <nav>
     <h2><a href={getRelativeLocaleUrl(locale)}>{SITE_TITLE}</a></h2>
     <div class="internal-links">
-      <HeaderLink href={getRelativeLocaleUrl(locale)}>{t('nav.home')}</HeaderLink>
-      <HeaderLink href={getRelativeLocaleUrl(locale, 'blog')}>{t('nav.blog')}</HeaderLink>
-      <HeaderLink href={getRelativeLocaleUrl(locale, 'about')}>{t('nav.about')}</HeaderLink>
+      <HeaderLink href={getRelativeLocaleUrl(locale)}
+        >{t("nav.home")}</HeaderLink
+      >
+      <HeaderLink href={getRelativeLocaleUrl(locale, "blog")}
+        >{t("nav.blog")}</HeaderLink
+      >
+      <HeaderLink href={getRelativeLocaleUrl(locale, "about")}
+        >{t("nav.about")}</HeaderLink
+      >
     </div>
     <div class="nav-actions">
       <LanguagePicker />
@@ -55,7 +62,7 @@ const t = useTranslations(locale);
   header {
     margin: 0;
     padding: 0 1em;
-    background: white;
+    background: rgb(var(--surface));
     box-shadow: 0 2px 8px rgba(var(--black), 5%);
   }
   h2 {
