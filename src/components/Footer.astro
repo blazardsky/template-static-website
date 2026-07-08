@@ -57,8 +57,8 @@ const t = useTranslations(Astro.currentLocale ?? "en");
 <style>
   footer {
     padding: 2em 1em 6em 1em;
-    background: rgb(var(--neutral));
-    color: rgb(var(--neutral-light));
+    background: rgb(var(--footer));
+    color: rgb(var(--text-inverted));
     text-align: center;
   }
   .social-links {
@@ -72,6 +72,6 @@ const t = useTranslations(Astro.currentLocale ?? "en");
     color: rgb(var(--accent));
   }
   .social-links a:hover {
-    color: rgb(var(--accent-dark));
+    color: rgb(var(--accent-hover));
   }
 </style>

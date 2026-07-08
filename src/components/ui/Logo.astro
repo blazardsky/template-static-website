@@ -9,12 +9,20 @@ const t = useTranslations(
 type Props = {
   linkHome?: boolean;
   invert?: boolean;
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
 };
 
-const { linkHome, invert }: Props = Astro.props;
+const { linkHome, invert, size = "md" }: Props = Astro.props;
 
 const Tag = linkHome ? "a" : "span";
 const linkAttrs = linkHome ? { href: "/", ariaLabel: t("nav.home") } : {};
+const logoSizes = {
+  xs: "1.5rem",
+  sm: "2rem",
+  md: "3rem",
+  lg: "4rem",
+  xl: "5rem",
+};
 ---
 
 <Tag class="logo" {...linkAttrs}>
@@ -27,22 +35,25 @@ const linkAttrs = linkHome ? { href: "/", ariaLabel: t("nav.home") } : {};
 
 <style
   define:vars={{
-    dark: invert ? "#000" : "#fff",
-    light: invert ? "#fff" : "#000",
+    "logo-dark": invert ? "#000" : "#fff",
+    "logo-light": invert ? "#fff" : "#000",
+    "logo-size": logoSizes[size],
   }}
 >
   .logo {
+    display: contents;
+  }
+  svg {
     display: inline-block;
-    width: 3rem; /* 48px */
-    height: 3rem; /* 48px */
-    padding: 0.5em;
+    width: var(--logo-size);
+    height: var(--logo-size);
   }
   path {
-    fill: var(--dark);
+    fill: var(--logo-dark);
   }
   @media (prefers-color-scheme: dark) {
     path {
-      fill: var(--light);
+      fill: var(--logo-light);
     }
   }
 </style>
