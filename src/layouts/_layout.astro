@@ -22,10 +22,15 @@ const {
 
   <body>
     <slot />
-    <script
-      type="text/partytown"
-      src={import.meta.env.UMAMI_SCRIPT_URL}
-      data-website-id={import.meta.env.UMAMI_WEBSITE_ID}
-      data-tag={tag}></script>
+    {
+      import.meta.env.UMAMI_SCRIPT_URL && (
+        <script
+          type="text/partytown"
+          src={import.meta.env.UMAMI_SCRIPT_URL}
+          data-website-id={import.meta.env.UMAMI_WEBSITE_ID}
+          data-tag={tag}
+        />
+      )
+    }
   </body>
 </html>
